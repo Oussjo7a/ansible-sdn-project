@@ -1,0 +1,31 @@
+---
+- name: Configuration des Serveurs Web
+  hosts: web
+  become: yes
+  tasks:
+    - name: Installer Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Copier le fichier HTML
+      copy:
+        src: index.html
+        dest: /var/www/html/index.html
+
+    - name: Demarrer Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+- name: Configuration du Serveur Database
+  hosts: db
+  become: yes
+  tasks:
+    - name: Installer MySQL
+      apt:
+        name: mysql-server
+        state: present
+        update_cache: yes
